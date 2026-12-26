@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | 페이지를 찾을 수 없어요</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-kr/index.css">
+<style>
+  :root {
+    --bg: #040710;
+    --neon: #00ffea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #fff;
+    font-family: "Noto Sans KR Variable", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  .box {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  /* ---------- 404 ---------- */
+  .code {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-family: "Figtree Variable", "Plus Jakarta Sans Variable", "Noto Sans KR Variable", "Malgun Gothic", sans-serif;
+    font-size: 100px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .ch { position: relative; display: block; white-space: nowrap; }
+
+  /* 4와 0 자리: 글자가 바뀌어도 서로 밀리지 않게 폭을 고정 */
+  .four { position: relative; width: .616em; height: 1.2em; }
+  .slot {
+    position: relative;
+    width: .64em;
+    height: 1.2em;
+    transition: width .35s cubic-bezier(.2, .9, .3, 1), margin .35s;
+  }
+  .four .ch, .slot .ch { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+  .face {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: .84em; height: .84em;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    filter: drop-shadow(0 0 .1em rgb(0 255 234 / .55));
+  }
+  .is-face .slot { width: .84em; margin: 0 .07em; }
+  .is-face .slot .ch { opacity: 0; }
+  .is-face .face { opacity: 1; }
+
+  /* ---------- 문구: 높이가 열리면서 404를 위로 밀어 올림 ---------- */
+  .message {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows .8s cubic-bezier(.2, .8, .2, 1);
+  }
+  .message > div { min-height: 0; overflow: hidden; text-align: center; padding: 0 8px; }
+  .is-open + .message { grid-template-rows: 1fr; visibility: visible; }
+  .message h2, .message p, .message a {
+    opacity: 0;
+    translate: 0 14px;
+    transition: opacity .5s, translate .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .is-open + .message :is(h2, p, a) { opacity: 1; translate: 0 0; }
+  .is-open + .message h2 { transition-delay: .3s; }
+  .is-open + .message p  { transition-delay: .4s; }
+  .is-open + .message a  { transition-delay: .5s; }
+
+  .message h2 { margin: 0; padding-top: 20px; font-size: 26px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+  .message p  { margin: 8px 0 0; color: #a3b1bd; font-size: 16px; line-height: 1.6; word-break: keep-all; }
+  .message a {
+    display: inline-block;
+    margin: 28px 0 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--neon);
+    color: #00211e;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .message a:hover { background: #8ffff5; }
+  .message a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="box">
+  <h1 class="code" id="code" aria-label="404">
+    <span class="four" aria-hidden="true"><span class="ch">4</span></span>
+    <span class="slot" aria-hidden="true">
+      <span class="ch" id="zero">0</span>
+      <svg class="face" viewBox="0 0 304 304" fill="none" xmlns="http://www.w3.org/2000/svg"><g><g><path transform="matrix(1 0 0 1 13 13)" d="M278 139C278 215.768 215.768 278 139 278C62.232 278 0 215.768 0 139C0 62.232 62.232 0 139 0C215.768 0 278 62.232 278 139Z" fill="#000000"/><path transform="matrix(1 0 0 1 13 13)" d="M284.5 139C284.5 219.357 219.357 284.5 139 284.5C58.643 284.5 -6.5 219.357 -6.5 139C-6.5 58.643 58.643 -6.5 139 -6.5C219.357 -6.5 284.5 58.643 284.5 139" fill="none" stroke="#00FFEA" stroke-width="13"/></g><g><g><path transform="matrix(-0.379275 0.925284 -0.925284 -0.379275 111.95 93.416)" d="M0 0L86.568 0" fill="none" stroke="#02F1DE" stroke-width="19"/></g><g><path transform="matrix(0.925284 0.379275 -0.379275 0.925284 55.484 117.05)" d="M0 0L86.568 0" fill="none" stroke="#02F1DE" stroke-width="19"/></g></g><g><g><path transform="matrix(-0.379275 0.925284 -0.925284 -0.379275 208.883 93.416)" d="M0 0L86.568 0" fill="none" stroke="#02F1DE" stroke-width="19"/></g><g><path transform="matrix(0.925284 0.379275 -0.379275 0.925284 152.416 117.05)" d="M0 0L86.568 0" fill="none" stroke="#02F1DE" stroke-width="19"/></g></g></g></svg>
+    </span>
+    <span class="four" aria-hidden="true"><span class="ch">4</span></span>
+  </h1>
+
+  <div class="message">
+    <div>
+      <h2>페이지를 찾을 수 없어요</h2>
+      <p>주소가 바뀌었거나 사라진 페이지예요.</p>
+      <a href="/">홈으로 가기</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  /* ===== 여기 숫자만 바꾸면 속도가 조절돼요 (1000 = 1초) ===== */
+  const GLYPHS = ["O", "0", "ㅇ", "∅", "()", "o", "σ"];
+  const FOURS  = ["4", "Ч", "ч", "ㄐ"];   // 양옆 4가 바뀔 글자
+  const START_DELAY = 900;    // 처음 404가 가만히 있는 시간
+  const GLITCH_TIME = 5600;   // 글자가 랜덤하게 바뀌는 총 시간
+  const MIN_GAP = 40;         // 글자가 바뀌는 가장 짧은 간격
+  const MAX_GAP = 200;        // 글자가 바뀌는 가장 긴 간격
+  const FACE_HOLD = 600;      // 얼굴로 변한 뒤 올라가기까지
+
+  const code = document.getElementById("code");
+  const zero = document.getElementById("zero");
+  const fours = document.querySelectorAll(".four .ch");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  // 지금 글자를 뺀 나머지 중에서 랜덤으로 하나
+  function randomGlyph(el, list) {
+    const rest = list.filter(c => c !== el.textContent);
+    return rest[Math.floor(Math.random() * rest.length)];
+  }
+
+  // 한 자리를 정해진 시간 동안 랜덤한 글자, 랜덤한 간격으로 바꿈
+  async function glitch(el, list) {
+    const end = performance.now() + GLITCH_TIME;
+    while (performance.now() < end) {
+      el.textContent = randomGlyph(el, list);
+      await wait(rand(MIN_GAP, MAX_GAP));
+    }
+  }
+
+  async function play() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      code.classList.add("is-face", "is-open");   // 움직임 줄이기 설정이면 바로 완성 화면
+      return;
+    }
+    // 폰트를 미리 받아 둠 (느리면 1.5초만 기다림)
+    const font = getComputedStyle(code);
+    await Promise.race([
+      document.fonts.load(`${font.fontWeight} 100px ${font.fontFamily}`, [...FOURS, ...GLYPHS].join("")).catch(() => {}),
+      wait(1500)
+    ]);
+    await wait(START_DELAY);
+
+    // 1. 세 자리가 각자 따로 바뀜
+    await Promise.all([
+      glitch(zero, GLYPHS),
+      ...[...fours].map(el => glitch(el, FOURS))
+    ]);
+
+    // 2. 양옆은 4로 돌아오고, 0은 얼굴로 변함
+    fours.forEach(el => el.textContent = "4");
+    code.classList.add("is-face");
+    await wait(FACE_HOLD);
+
+    // 3. 404가 올라가고 문구가 나옴
+    code.classList.add("is-open");
+  }
+  play();
+</script>
+<noscript><style>
+  .message { grid-template-rows: 1fr; visibility: visible; }
+  .message h2, .message p, .message a { opacity: 1; translate: 0 0; }
+</style></noscript>
+</body>
+</html>
